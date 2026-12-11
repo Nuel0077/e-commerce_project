@@ -1,0 +1,103 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Nexora</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-wrapper">
+
+            <!-- BRANDING SECTION -->
+            <section class="auth-brand">
+
+                <div class="brand-logo">
+                    <div class="brand-icon">N</div>
+                    <span class="brand-name">NEXORA</span>
+                </div>
+
+                <div class="brand-content">
+                    <h1>Upgrade your everyday.</h1>
+
+                    <p>
+                        Discover technology that moves with you.
+                        Create your account and explore a better
+                        shopping experience.
+                    </p>
+                </div>
+
+                <div class="brand-features">
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">✦</div>
+                        <span>Discover amazing tech accessories</span>
+                    </div>
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">✓</div>
+                        <span>Enjoy a personalised shopping experience</span>
+                    </div>
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">↗</div>
+                        <span>Keep track of your orders</span>
+                    </div>
+
+                </div>
+
+                <div class="brand-footer">
+                    © 2026 Nexora. All rights reserved.
+                </div>
+
+            </section>
+
+
+            <!-- REGISTRATION FORM -->
+            <section class="auth-form-section">
+
+                <div class="auth-heading">
+                    <h2>Create your account</h2>
+
+                    <p>
+                        Join Nexora today. It only takes a minute
+                        to get started.
+                    </p>
+                </div>
+
+                <form method="POST" class="auth-form">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="auth-button">
+                        Create Account →
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login</a>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'cart/css/cart.css' %}">
+{% endblock %}
+
+{% block title %}Your Shopping Cart | Nexora{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+
+    <div class="cart-container">
+
+        <!-- PAGE HEADER -->
+        <div class="cart-header">
+            <div>
+                <span class="cart-eyebrow">YOUR NEXORA COLLECTION</span>
+                <h1>Shopping Cart</h1>
+                <p>Review your selected products before checkout.</p>
+            </div>
+
+            <a href="{% url 'home' %}" class="continue-shopping">
+                <i class="fa-solid fa-arrow-left"></i>
+                Continue Shopping
+            </a>
+        </div>
+
+        {% if cart %}
+
+            <div class="cart-layout">
+
+                <!-- CART ITEMS -->
+                <div class="cart-items-section">
+
+                    <div class="cart-items-heading">
+                        <h2>Your Items</h2>
+                        <span>{{ cart|length }} item{{ cart|length|pluralize }}</span>
+                    </div>
+
+                    {% for item in cart %}
+
+                        <div class="cart-product">
+
+                            <div class="cart-product-image">
+                                {% if item.product.image %}
+                                    <img
+                                        src="{{ item.product.image.url }}"
+                                        alt="{{ item.product.name }}"
+                                    >
+                                {% else %}
+                                    <div class="cart-no-image">
+                                        <i class="fa-solid fa-image"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="cart-product-details">
+
+                                <span class="cart-product-category">
+                                    {{ item.product.category.name }}
+                                </span>
+
+                                <h3>{{ item.product.name }}</h3>
+
+                                <p class="cart-product-price">
+                                    ₦{{ item.product.price|floatformat:2 }}
+                                </p>
+
+                                <div class="cart-product-actions">
+
+                                    <form
+                                        action="{% url 'cart_update' item.product.id %}"
+                                        method="POST"
+                                        class="cart-quantity-form"
+                                    >
+                                        {% csrf_token %}
+
+                                        <label for="quantity-{{ item.product.id }}">
+                                            Qty:
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            name="quantity"
+                                            id="quantity-{{ item.product.id }}"
+                                            value="{{ item.quantity }}"
+                                            min="1"
+                                            max="{{ item.product.stock }}"
+                                            required
+                                        >
+
+                                        <button type="submit">
+                                            Update
+                                        </button>
+
+                                    </form>
+
+                                    <form
+                                        action="{% url 'cart_remove' item.product.id %}"
+                                        method="POST"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button type="submit" class="cart-remove-btn">
+                                            <i class="fa-regular fa-trash-can"></i>
+                                            Remove
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                            <div class="cart-product-subtotal">
+                                <span>Subtotal</span>
+                                <strong>₦{{ item.total_price|floatformat:2 }}</strong>
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <form
+                        action="{% url 'cart_clear' %}"
+                        method="POST"
+                        class="clear-cart-form"
+                    >
+                        {% csrf_token %}
+
+                        <button type="submit" class="clear-cart-btn">
+                            <i class="fa-regular fa-trash-can"></i>
+                            Clear Cart
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- ORDER SUMMARY -->
+                <aside class="cart-summary">
+
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-row">
+                        <span>Items ({{ cart|length }})</span>
+                        <span>₦{{ cart.get_total_price|floatformat:2 }}</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span>Calculated at checkout</span>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>Subtotal</span>
+                        <strong>₦{{ cart.get_total_price|floatformat:2 }}</strong>
+                    </div>
+
+                    <a href="{% url 'checkout' %}" class="checkout-btn">
+                        Proceed to Checkout
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <div class="cart-security-note">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Shopping with confidence at Nexora.</span>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        {% else %}
+
+            <!-- EMPTY CART -->
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+
+                <h2>Your cart is empty</h2>
+
+                <p>
+                    Looks like you haven't added anything to your cart yet.
+                    Discover something great at Nexora.
+                </p>
+
+                <a href="{% url 'home' %}" class="empty-cart-btn">
+                    Explore Products
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

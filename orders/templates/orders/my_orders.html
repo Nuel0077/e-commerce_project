@@ -1,0 +1,230 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}My Orders | Nexora{% endblock %}
+
+{% block extra_css %}
+<style>
+    .my-orders-page {
+        max-width: 1100px;
+        margin: 50px auto;
+        padding: 20px;
+    }
+
+    .orders-header {
+        margin-bottom: 30px;
+    }
+
+    .orders-header h1 {
+        color: #111827;
+        margin-bottom: 8px;
+    }
+
+    .orders-header p {
+        color: #6b7280;
+    }
+
+    .order-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 20px;
+    }
+
+    .order-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .order-card-header h3 {
+        color: #111827;
+        margin-bottom: 5px;
+    }
+
+    .order-card-header p {
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .order-status {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .order-items {
+        padding: 18px 0;
+    }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 9px 0;
+        color: #4b5563;
+        font-size: 14px;
+    }
+
+    .order-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .order-total {
+        color: #111827;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .payment-info {
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .empty-orders {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .empty-orders i {
+        font-size: 40px;
+        color: #9ca3af;
+        margin-bottom: 15px;
+    }
+
+    .empty-orders h2 {
+        color: #111827;
+        margin-bottom: 10px;
+    }
+
+    .empty-orders p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+
+    .shop-btn {
+        display: inline-block;
+        padding: 12px 22px;
+        background: #635bff;
+        color: #ffffff;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .shop-btn:hover {
+        background: #5148e5;
+        color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+        .my-orders-page {
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .order-card {
+            padding: 17px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="my-orders-page">
+
+    <div class="orders-header">
+        <h1>My Orders</h1>
+        <p>View and keep track of your Nexora purchases.</p>
+    </div>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <div class="order-card-header">
+                    <div>
+                        <h3>Order #{{ order.id }}</h3>
+                        <p>
+                            Placed on {{ order.created_at|date:"M d, Y" }}
+                        </p>
+                    </div>
+
+                    <span class="order-status">
+                        {{ order.get_status_display }}
+                    </span>
+                </div>
+
+                <div class="order-items">
+
+                    {% for item in order.items.all %}
+                        <div class="order-item">
+                            <span>
+                                {{ item.product_name }} × {{ item.quantity }}
+                            </span>
+
+                            <strong>
+                                ₦{{ item.get_cost|floatformat:2 }}
+                            </strong>
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="order-card-footer">
+                    <div>
+                        <div class="order-total">
+                            Total: ₦{{ order.total_amount|floatformat:2 }}
+                        </div>
+
+                        <div class="payment-info">
+                            {{ order.get_payment_method_display }}
+                            · {{ order.get_payment_status_display }}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+            <i class="fa-solid fa-box-open"></i>
+
+            <h2>No orders yet</h2>
+
+            <p>
+                You haven't placed any orders yet.
+                Start shopping to see your purchases here.
+            </p>
+
+            <a href="{% url 'home' %}" class="shop-btn">
+                Start Shopping
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+{% endblock %}

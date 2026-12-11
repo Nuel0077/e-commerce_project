@@ -1,0 +1,215 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}{{ product.name }} | Nexora{% endblock %}
+
+{% block content %}
+
+<section class="product-detail-section">
+
+    <div class="product-detail-container">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="product-detail-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <p>No image available.</p>
+            {% endif %}
+        </div>
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="product-detail-info">
+
+            <span class="product-detail-category">
+                {{ product.category.name }}
+            </span>
+
+            <h1>{{ product.name }}</h1>
+
+            <h2>₦{{ product.price|floatformat:2 }}</h2>
+
+            <div class="product-detail-description">
+                <h3>Product Description</h3>
+                <p>{{ product.description }}</p>
+            </div>
+
+            <div class="product-detail-stock">
+                {% if product.stock > 0 %}
+                    <span>In Stock ({{ product.stock }} available)</span>
+                {% else %}
+                    <span>Out of Stock</span>
+                {% endif %}
+            </div>
+
+            {% if product.stock > 0 %}
+                <form action="{% url 'cart_add' product.id %}" method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="add-cart-btn">
+                        Add to Cart
+                    </button>
+                </form>
+            {% endif %}
+
+            <form method="POST"
+                action="{% url 'wishlist_add' product.id %}"
+                style="margin-top: 15px;">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        style="
+                            padding: 12px 22px;
+                            border: 1px solid #635bff;
+                            background: white;
+                            color: #635bff;
+                            border-radius: 7px;
+                            cursor: pointer;
+                            font-weight: 600;
+                        ">
+
+                    <i class="fa-regular fa-heart"></i>
+                    Save to Wishlist
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOMER REVIEWS SECTION -->
+<section class="reviews-section">
+
+    <div class="reviews-container">
+
+        <div class="reviews-header">
+            <h2>Customer Reviews</h2>
+            <p>See what other customers think about this product.</p>
+        </div>
+
+        <!-- REVIEW FORM -->
+        <div class="review-form-container">
+
+            <h3>
+                {% if user_review %}
+                    Update Your Review
+                {% else %}
+                    Write a Review
+                {% endif %}
+            </h3>
+
+            {% if user.is_authenticated %}
+
+                <form method="POST"
+                      action="{% url 'submit_review' product.id %}"
+                      class="review-form">
+
+                    {% csrf_token %}
+
+                    <label for="rating">Your Rating</label>
+
+                    <select name="rating" id="rating" required>
+                        <option value="">Select a rating</option>
+
+                        <option value="5" {% if user_review.rating == 5 %}selected{% endif %}>★★★★★ - Excellent</option>
+                        <option value="4" {% if user_review.rating == 4 %}selected{% endif %}>★★★★ - Very Good</option>
+                        <option value="3" {% if user_review.rating == 3 %}selected{% endif %}>★★★ - Good</option>
+                        <option value="2" {% if user_review.rating == 2 %}selected{% endif %}>★★ - Fair</option>
+                        <option value="1" {% if user_review.rating == 1 %}selected{% endif %}>★ - Poor</option>
+                    </select>
+
+                    <label for="title">Review Title</label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        id="title"
+                        placeholder="Give your review a title"
+                        value="{{ user_review.title|default:'' }}"
+                        maxlength="150"
+                    >
+
+                    <label for="comment">Your Review</label>
+
+                    <textarea
+                        name="comment"
+                        id="comment"
+                        rows="5"
+                        placeholder="Share your experience with this product"
+                        required
+                    >{{ user_review.comment|default:'' }}</textarea>
+
+                    <button type="submit" class="submit-review-btn">
+                        {% if user_review %}
+                            Update Review
+                        {% else %}
+                            Submit Review
+                        {% endif %}
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p>
+                    Please <a href="{% url 'login' %}">log in</a>
+                    to write a review.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- EXISTING REVIEWS -->
+        <div class="reviews-list">
+
+            <h3>What Customers Are Saying</h3>
+
+            {% for review in reviews %}
+
+                <div class="review-card">
+
+                    <div class="review-card-header">
+                        <strong>{{ review.user.username }}</strong>
+
+                        <span class="review-rating">
+                            {{ review.rating }} / 5 ★
+                        </span>
+                    </div>
+
+                    {% if review.title %}
+                        <h4>{{ review.title }}</h4>
+                    {% endif %}
+
+                    <p>{{ review.comment }}</p>
+
+                    <small>
+                        {{ review.created_at|date:"M d, Y" }}
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-reviews">
+                    <h4>No reviews yet</h4>
+                    <p>Be the first to share your experience with this product.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+

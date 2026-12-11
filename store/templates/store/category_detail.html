@@ -1,0 +1,82 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}{{ category.name }} | Nexora{% endblock %}
+
+{% block content %}
+
+<section class="category-detail-section">
+
+    <div class="category-detail-container">
+
+        <div class="category-detail-header">
+
+            <span>EXPLORE CATEGORY</span>
+
+            <h1>{{ category.name }}</h1>
+
+            <p>{{ category.description }}</p>
+
+        </div>
+
+        <div class="category-products-grid">
+
+            {% for product in products %}
+
+                <div class="product-card">
+
+                    <div class="product-image">
+                        <a href="{% url 'product_detail' product.slug %}">
+
+                            {% if product.image %}
+                                <img
+                                    class="product-photo"
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                >
+                            {% endif %}
+
+                        </a>
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>
+                            <a href="{% url 'product_detail' product.slug %}">
+                                {{ product.name }}
+                            </a>
+                        </h3>
+
+                        <div class="product-bottom">
+
+                            <strong>
+                                ₦{{ product.price|floatformat:2 }}
+                            </strong>
+
+                            <form action="{% url 'cart_add' product.id %}" method="POST">
+                                {% csrf_token %}
+
+                                <button type="submit" class="add-cart-btn">
+                                    Add to Cart
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>No products are available in this category yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

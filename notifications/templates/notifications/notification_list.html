@@ -1,0 +1,49 @@
+
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>My Notifications</h1>
+        <p>Stay updated on your orders.</p>
+    </div>
+
+    <div class="notifications-container">
+
+        {% if notifications %}
+            <div class="notification-actions">
+                <form method="POST" action="{% url 'mark_all_as_read' %}">
+                    {% csrf_token %}
+                    <button type="submit">Mark all as read</button>
+                </form>
+            </div>
+
+            {% for notification in notifications %}
+                <div class="notification-item {% if not notification.is_read %}unread{% endif %}">
+                    <div class="notification-content">
+                        <h3>{{ notification.title }}</h3>
+                        <p>{{ notification.message }}</p>
+                        <small>{{ notification.created_at|date:"M d, Y - h:i A" }}</small>
+                    </div>
+
+                    {% if not notification.is_read %}
+                        <form method="POST" action="{% url 'mark_as_read' notification.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Mark as read</button>
+                        </form>
+                    {% else %}
+                        <span>Read</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="empty-notifications">
+                <h3>No notifications yet</h3>
+                <p>When there are updates about your orders, you'll see them here.</p>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

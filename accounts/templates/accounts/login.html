@@ -1,0 +1,100 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Nexora</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-wrapper">
+
+            <!-- BRANDING SECTION -->
+            <section class="auth-brand">
+
+                <div class="brand-logo">
+                    <div class="brand-icon">N</div>
+                    <span class="brand-name">NEXORA</span>
+                </div>
+
+                <div class="brand-content">
+                    <h1>Welcome back.</h1>
+
+                    <p>
+                        Your next favourite tech accessory
+                        is just a few clicks away.
+                    </p>
+                </div>
+
+                <div class="brand-features">
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">✦</div>
+                        <span>Explore quality tech accessories</span>
+                    </div>
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">✓</div>
+                        <span>Access your personalised account</span>
+                    </div>
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">↗</div>
+                        <span>Manage your shopping activities</span>
+                    </div>
+
+                </div>
+
+                <div class="brand-footer">
+                    © 2026 Nexora. All rights reserved.
+                </div>
+
+            </section>
+
+            <!-- LOGIN FORM -->
+            <section class="auth-form-section">
+
+                <div class="auth-heading">
+                    <h2>Welcome back</h2>
+
+                    <p>
+                        Enter your details to access your account.
+                    </p>
+                </div>
+
+                <form method="POST" class="auth-form">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="auth-button">
+                        Login →
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Don't have an account?
+                    <a href="{% url 'register' %}">Create account</a>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

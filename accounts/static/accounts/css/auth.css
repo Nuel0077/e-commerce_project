@@ -1,0 +1,269 @@
+
+/* ==========================
+   NEXORA AUTHENTICATION
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6fb;
+    color: #172033;
+    min-height: 100vh;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(20, 30, 60, 0.09);
+}
+
+/* BRANDING SECTION */
+
+.auth-brand {
+    background: #101827;
+    color: white;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: #6575f5;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-content {
+    margin: 55px 0;
+}
+
+.brand-content h1 {
+    font-size: 39px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.brand-content p {
+    color: #b9c4d6;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.brand-features {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #dce3f0;
+    font-size: 14px;
+}
+
+.feature-icon {
+    width: 35px;
+    height: 35px;
+    background: #202e43;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a5b4fc;
+}
+
+.brand-footer {
+    color: #8290a6;
+    font-size: 12px;
+}
+
+/* FORM SECTION */
+
+.auth-form-section {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-heading {
+    margin-bottom: 30px;
+}
+
+.auth-heading h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+    color: #172033;
+}
+
+.auth-heading p {
+    color: #7b8496;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* DJANGO FORM */
+
+.auth-form p {
+    margin-bottom: 19px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #344054;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dce1eb;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
+.auth-form input:focus {
+    border-color: #6575f5;
+    box-shadow: 0 0 0 3px rgba(101, 117, 245, 0.12);
+}
+
+.auth-form .helptext {
+    display: block;
+    color: #8992a3;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.auth-form ul {
+    margin: 8px 0 0 17px;
+    color: #8992a3;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.auth-form .errorlist {
+    color: #dc3545;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+    background: #6575f5;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+    margin-top: 8px;
+}
+
+.auth-button:hover {
+    background: #4e5fe0;
+    transform: translateY(-2px);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #7b8496;
+}
+
+.auth-switch a {
+    color: #6575f5;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .auth-brand {
+        padding: 30px;
+    }
+
+    .brand-content {
+        margin: 35px 0;
+    }
+
+    .brand-content h1 {
+        font-size: 30px;
+    }
+
+    .brand-features {
+        gap: 12px;
+    }
+
+    .auth-form-section {
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .auth-container {
+        padding: 15px 10px;
+    }
+
+    .auth-heading h2 {
+        font-size: 25px;
+    }
+}

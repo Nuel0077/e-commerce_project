@@ -1,0 +1,171 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Nexora | Tech Accessories{% endblock %}</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- MAIN NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar">
+
+            <!-- BRAND LOGO -->
+            <a href="{% url 'home' %}" class="nav-logo">
+                NEXORA<span>.</span>
+            </a>
+
+            <!-- NAVIGATION LINKS -->
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'home' %}#featured-products" class="nav-link">Shop</a>
+
+                <!-- WISHLIST -->
+                <a href="{% url 'wishlist_detail' %}" class="nav-link nav-wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    Wishlist
+
+                    {% if wishlist_quantity > 0 %}
+                        <span class="cart-badge">
+                            {{ wishlist_quantity }}
+                        </span>
+                    {% endif %}
+                </a>
+
+                <!-- CART -->
+                <a href="{% url 'cart_detail' %}" class="nav-link nav-cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Cart
+
+                    {% if cart_quantity > 0 %}
+                        <span class="cart-badge">
+                            {{ cart_quantity }}
+                        </span>
+                    {% endif %}
+                </a>
+            </div>
+
+            <!-- ACCOUNT DROPDOWN -->
+            <div class="nav-actions">
+
+                {% if user.is_authenticated %}
+
+                    <div class="account-dropdown">
+
+                        <!-- DROPDOWN TRIGGER -->
+                        <button type="button" class="account-dropdown-trigger">
+
+                            {% if user.profile.profile_picture %}
+                                <img
+                                    src="{{ user.profile.profile_picture.url }}"
+                                    alt="{{ user.username }}'s profile picture"
+                                    class="nav-profile-picture"
+                                >
+                            {% else %}
+                                <span class="nav-profile-placeholder">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                            {% endif %}
+
+                            <span class="nav-profile-name">
+                                {{ user.username }}
+                            </span>
+
+                            <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+
+                        </button>
+
+                        <!-- DROPDOWN MENU -->
+                        <div class="account-dropdown-menu">
+
+                            <a href="{% url 'profile' %}" class="dropdown-item">
+                                <i class="fa-solid fa-user"></i>
+                                <span>My Profile</span>
+                            </a>
+
+                            <a href="{% url 'my_orders' %}" class="dropdown-item">
+                                <i class="fa-solid fa-box"></i>
+                                <span>My Orders</span>
+                            </a>
+
+                            <!-- NOTIFICATIONS -->
+                            <a href="{% url 'notification_list' %}" class="dropdown-item">
+                                <span class="notification-link-content">
+                                    <span class="notification-bell">🔔</span>
+                                    <span>Notifications</span>
+
+                                    {% if unread_notifications > 0 %}
+                                        <span class="notification-badge">
+                                            {{ unread_notifications }}
+                                        </span>
+                                    {% endif %}
+                                </span>
+                            </a>
+
+                            <!-- ADMIN DASHBOARD -->
+                            {% if user.is_staff %}
+                                <a href="{% url 'admin_dashboard' %}" class="dropdown-item">
+                                    <i class="fa-solid fa-gauge-high"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            {% endif %}
+
+                            <div class="dropdown-divider"></div>
+
+                            <!-- LOGOUT -->
+                            <form method="POST" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item dropdown-logout">
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="nav-login">
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}" class="nav-register">
+                        Sign Up
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Nexora. All rights reserved.</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,496 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Nexora | Discover Better Technology{% endblock %}
+
+{% block extra_css %}
+<style>
+    .product-image {
+        position: relative;
+    }
+
+    .wishlist-heart-form {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+    }
+
+    .wishlist-heart-btn {
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        background: white;
+        color: #635bff;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        transition: 0.2s ease;
+    }
+
+    .wishlist-heart-btn:hover {
+        background: #635bff;
+        color: white;
+        transform: scale(1.08);
+    }
+
+
+/* PREMIUM NEXORA PRODUCT SHOWCASE */
+.nexora-product-showcase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding: 32px 34px 88px;
+    min-height: 470px;
+    border: 1px solid #e8e5ff;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #faf9ff, #efedff);
+    box-shadow: 0 25px 65px rgba(66, 56, 150, 0.12);
+}
+
+/* SHOWCASE HEADING */
+.nexora-showcase-heading {
+    color: #17172b;
+}
+
+.nexora-showcase-heading span {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #635bff;
+}
+
+.nexora-showcase-heading h3 {
+    margin: 9px 0 0;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #17172b;
+}
+
+/* PRODUCT GRID */
+.nexora-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.nexora-showcase-item {
+    min-width: 0;
+    height: 135px;
+    padding: 12px;
+    border: 1px solid #eeecf8;
+    border-radius: 19px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 7px 20px rgba(35, 31, 90, 0.045);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nexora-showcase-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(35, 31, 90, 0.10);
+}
+
+.nexora-showcase-item img {
+    width: 100%;
+    height: 88px;
+    object-fit: contain;
+}
+
+.nexora-showcase-item span {
+    color: #24243a;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* FLOATING MESSAGE CARD */
+.nexora-floating-card {
+    position: absolute;
+    right: 20px;
+    bottom: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    background: #ffffff;
+    border: 1px solid #eeecf8;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(30, 25, 80, 0.10);
+}
+
+.nexora-floating-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f0efff;
+    color: #635bff;
+    font-size: 20px;
+}
+
+.nexora-floating-card strong {
+    display: block;
+    color: #17172b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.nexora-floating-card p {
+    margin: 4px 0 0;
+    color: #77758b;
+    font-size: 10px;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+    .nexora-product-showcase {
+        padding: 25px 20px 85px;
+        min-height: 440px;
+        margin: 20px 10px 35px;
+        border-radius: 24px;
+    }
+
+    .nexora-showcase-heading h3 {
+        font-size: 21px;
+    }
+
+    .nexora-showcase-item {
+        height: 125px;
+    }
+
+    .nexora-floating-card {
+        right: 12px;
+        bottom: 15px;
+    }
+}
+
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-container">
+
+        <div class="hero-content">
+            <span class="hero-badge">YOUR WORLD. YOUR TECHNOLOGY.</span>
+
+            <h1>
+                Upgrade your everyday.
+                <span>One gadget at a time.</span>
+            </h1>
+
+            <p>
+                Discover smart technology and everyday accessories
+                designed to keep you connected, productive and ahead.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#featured-products" class="hero-primary-btn">
+                    Explore Products →
+                </a>
+                <a href="{% url 'register' %}" class="hero-secondary-btn">
+                    Join Nexora
+                </a>
+            </div>
+
+            <div class="hero-trust">
+                <div>
+                    <strong>Smart</strong>
+                    <span>Technology</span>
+                </div>
+                <div>
+                    <strong>Quality</strong>
+                    <span>Accessories</span>
+                </div>
+                <div>
+                    <strong>Easy</strong>
+                    <span>Shopping</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="hero-visual nexora-product-showcase">
+
+            <div class="nexora-showcase-heading">
+                <span>THE NEXORA COLLECTION</span>
+                <h3>Technology for every day.</h3>
+            </div>
+
+            <div class="nexora-showcase-grid">
+
+                {% for product in featured_products|slice:":4" %}
+
+                    {% if product.image %}
+                        <div class="nexora-showcase-item">
+                            <img src="{{ product.image.url }}"
+                                alt="{{ product.name }}">
+                            <span>{{ product.name }}</span>
+                        </div>
+                    {% endif %}
+
+                {% empty %}
+                    <p>Discover our latest technology.</p>
+                {% endfor %}
+
+            </div>
+
+            <div class="nexora-floating-card">
+                <span class="nexora-floating-icon">✦</span>
+                <div>
+                    <strong>Discover Nexora</strong>
+                    <p>Your everyday tech essentials.</p>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+</section>
+
+
+<!-- PRODUCT CATEGORIES -->
+<section class="categories-section" id="categories">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">EXPLORE NEXORA</span>
+                <h2>Shop by category</h2>
+                <p>Find the perfect tech for your everyday needs.</p>
+            </div>
+
+            <a href="#featured-products" class="section-link">
+                Explore all →
+            </a>
+        </div>
+
+        <div class="categories-grid">
+
+            {% for category in categories %}
+
+                <a href="{% url 'category_detail' category.slug %}"
+                   class="category-card">
+
+                    {% if category.image %}
+                        <img class="category-image"
+                             src="{{ category.image.url }}"
+                             alt="{{ category.name }}">
+                    {% endif %}
+
+                    <h3>{{ category.name }}</h3>
+
+                    <p>{{ category.description }}</p>
+
+                </a>
+
+            {% empty %}
+
+                <p>No categories available yet.</p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-section" id="featured-products">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">HANDPICKED FOR YOU</span>
+                <h2>Featured products</h2>
+                <p>Explore some of our top tech picks.</p>
+            </div>
+
+            <a href="#" class="section-link">View all products →</a>
+        </div>
+
+        <div class="products-grid">
+
+            {% for product in featured_products %}
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <a href="{% url 'product_detail' product.slug %}">
+                            {% if product.image %}
+                                <img class="product-photo"
+                                     src="{{ product.image.url }}"
+                                     alt="{{ product.name }}">
+                            {% endif %}
+                        </a>
+
+                        <!-- WISHLIST HEART BUTTON -->
+                        <form method="POST"
+                              action="{% url 'wishlist_add' product.id %}"
+                              class="wishlist-heart-form">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="wishlist-heart-btn"
+                                    title="Add to Wishlist"
+                                    aria-label="Add {{ product.name }} to Wishlist">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <span class="product-category">
+                            {{ product.category.name }}
+                        </span>
+
+                        <h3>
+                            <a href="{% url 'product_detail' product.slug %}">
+                                {{ product.name }}
+                            </a>
+                        </h3>
+
+                        <div class="product-bottom">
+
+                            <strong>
+                                ₦{{ product.price|floatformat:2 }}
+                            </strong>
+
+                            <form action="{% url 'cart_add' product.id %}"
+                                  method="POST">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="add-cart-btn">
+                                    Add to Cart
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>No featured products available yet.</p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<!-- WHY CHOOSE NEXORA -->
+<section class="why-nexora">
+    <div class="why-container">
+
+        <div class="why-header">
+            <span class="why-label">WHY NEXORA</span>
+
+            <h2>
+                Technology shopping,
+                <span>made better.</span>
+            </h2>
+
+            <p>
+                Discover a smarter way to shop for the technology
+                that powers your everyday life.
+            </p>
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-item">
+                <div class="why-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>Quality First</h3>
+
+                <p>
+                    Carefully selected products that bring you
+                    quality, value and dependable performance.
+                </p>
+
+                <span class="why-number">01</span>
+            </div>
+
+            <div class="why-item">
+                <div class="why-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+
+                <h3>Delivery Made Easy</h3>
+
+                <p>
+                    A convenient shopping experience from the
+                    moment you place your order to delivery.
+                </p>
+
+                <span class="why-number">02</span>
+            </div>
+
+            <div class="why-item">
+                <div class="why-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <h3>Shopping With Confidence</h3>
+
+                <p>
+                    We put care into creating a shopping experience
+                    that respects your privacy and security.
+                </p>
+
+                <span class="why-number">03</span>
+            </div>
+
+            <div class="why-item">
+                <div class="why-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h3>Here To Help</h3>
+
+                <p>
+                    Get support when you need help with your
+                    shopping experience.
+                </p>
+
+                <span class="why-number">04</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
